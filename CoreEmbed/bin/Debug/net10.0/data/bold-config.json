@@ -1,0 +1,6 @@
+{
+  "serverUrl": "http://localhost:8090/reporting",
+  "siteName": "site1",
+  "bearerToken": "bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6ImFkbWluQGJvbGRyZXBvcnRzLmNvbSIsIm5hbWVpZCI6IjEiLCJ1bmlxdWVfbmFtZSI6ImE1ZjU3OTc5LTc2MDMtNDMwOC1iNjI1LWY2ZDIwMjNkOGE4ZCIsIklQIjoiOjoxIiwiaXNzdWVkX2RhdGUiOiIxNzgzNjY4NjQwIiwibmJmIjoxNzgzNjY4NjQwLCJleHAiOjE3ODQzMzI4MDAsImlhdCI6MTc4MzY2ODY0MCwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdDo4MDkwL3JlcG9ydGluZy9zaXRlL3NpdGUxIiwiYXVkIjoiaHR0cDovL2xvY2FsaG9zdDo4MDkwL3JlcG9ydGluZy9zaXRlL3NpdGUxIn0.mfHOVnhQ3GuOTa4V1xS-9EEWj7vYlnyD1TPnLszt_Jk",
+  "apiBase": "http://localhost:8090/reporting/api/site/site1"
+}

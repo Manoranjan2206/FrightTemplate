@@ -1,0 +1,334 @@
+<div class="app-container">
+  <!-- ═══════════════════════════════════════════════════════════════ HEADER -->
+  <header class="app-header">
+    <div class="header-left">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20" class="logo-icon"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      <h1>Dynamic Report Manager</h1>
+    </div>
+
+    <div class="header-right">
+      <!-- Patch status banner -->
+      <span class="patch-status-badge" *ngIf="patchStatusMessage">
+        <span class="patch-spinner" *ngIf="isPatchingReport">◌</span>
+        {{ patchStatusMessage }}
+      </span>
+
+      <!-- User Switcher Dropdown -->
+      <div class="user-switcher" *ngIf="users.length > 0">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+        <select [(ngModel)]="selectedUser" (change)="onUserChange()" id="userSwitcher">
+          <option *ngFor="let u of users" [ngValue]="u">{{ u.displayName }}</option>
+        </select>
+      </div>
+
+      <!-- Config button -->
+      <button class="config-btn" (click)="openConfig()" title="Bold Reports Configuration">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+        Config
+      </button>
+
+      <span class="api-status">
+        {{ selectedUser ? ('User: ' + selectedUser.displayName) : 'API Server: Connected' }}
+      </span>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════ TOOLBAR -->
+  <div class="app-toolbar">
+    <div class="tb-left">
+      <div class="search-box">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input 
+          type="text" 
+          placeholder="Search by book title..." 
+          [(ngModel)]="searchTitle"
+          (input)="onSearchInput()"
+        />
+        <button *ngIf="searchTitle" class="clear-input-btn" (click)="clearSearch()">×</button>
+      </div>
+      <button class="action-btn" (click)="loadGridData()" style="margin-left: 8px;">
+        Search
+      </button>
+    </div>
+    <div class="tb-right">
+      <!-- Standard view options -->
+      <ng-container *ngIf="!showViewer">
+        <button class="action-btn" (click)="openColumnsDialog()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Manage Columns
+        </button>
+        <button class="action-btn danger" (click)="resetUserMappings()" title="Clear all stale underscore mappings for this user and reload defaults">
+          ↺ Reset Mappings
+        </button>
+        <button class="action-btn primary" (click)="openViewer()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          View Report
+        </button>
+      </ng-container>
+
+
+      <!-- Back to grid option when viewer is active -->
+      <ng-container *ngIf="showViewer">
+        <button class="action-btn danger" (click)="closeViewer()">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="12" height="12"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Back to Grid
+        </button>
+      </ng-container>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════ MAIN GRID VIEW -->
+  <div class="grid-container" [class.hidden]="showViewer">
+    <table class="grid-table">
+      <thead>
+        <tr>
+          <th width="40"><input type="checkbox" /></th>
+          <th width="40"></th>
+          <th width="60">Qty</th>
+          <!-- Double click column header to rename columns directly -->
+          <th *ngFor="let col of columnsList" (dblclick)="openColumnsDialog()">
+            {{ col.label }} <small class="edit-hint">(dblclick)</small>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Double click any row to edit values or raw json -->
+        <tr *ngFor="let book of books" (dblclick)="openRowDialog(book)">
+          <td><input type="checkbox" /></td>
+          <td>
+            <button class="row-action-btn" (click)="openRowDialog(book); $event.stopPropagation();" title="Edit row">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="16 3 21 8 8 21 3 21 3 16 16 3"></polygon></svg>
+            </button>
+          </td>
+          <td>1</td>
+          <td *ngFor="let col of columnsList" [class.title-highlight]="col.key === 'Title'">
+            {{ book[col.key] }}
+          </td>
+        </tr>
+
+        <!-- No records found matching search state -->
+        <tr *ngIf="books.length === 0 && hasSearched">
+          <td [attr.colspan]="columnsList.length + 3" class="empty-state-warning">
+            <div class="alert-message">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" class="alert-icon"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+              <span>No records found matching search.</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ═══════════════════════════════════════ BOLD REPORT VIEWER SECTION -->
+  <div class="viewer-section" *ngIf="showViewer">
+    <div class="viewer-frame">
+      <bold-reportviewer 
+        *ngIf="renderViewer"
+        id="reportViewer_Control" 
+        [reportServerUrl]="reportServerUrl"
+        [reportServiceUrl]="reportServiceUrl"
+        [serviceAuthorizationToken]="serviceAuthorizationToken"
+        [reportPath]="reportPath"
+        [parameters]="reportParameters"
+        style="width: 100%; height: 100%; display: block;">
+      </bold-reportviewer>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════ UNIFIED ROW & COLUMN EDITOR DIALOG -->
+  <div class="dialog-backdrop" *ngIf="showRowDialog">
+    <div class="dialog-box">
+      <div class="dialog-header">
+        <h3>Row & Column Manager</h3>
+        <button class="dialog-close-btn" (click)="closeRowDialog()">×</button>
+      </div>
+
+      <!-- Tabbed Menu Selection -->
+      <div class="dialog-tabs-bar">
+        <button 
+          class="dialog-tab" 
+          [class.active]="dialogActiveTab === 'rowData'"
+          [disabled]="!selectedRow"
+          (click)="setTab('rowData')">
+          Edit Row Data
+        </button>
+        <button 
+          class="dialog-tab" 
+          [class.active]="dialogActiveTab === 'rawJson'"
+          [disabled]="!selectedRow"
+          (click)="setTab('rawJson')">
+          Edit Raw JSON
+        </button>
+        <button 
+          class="dialog-tab" 
+          [class.active]="dialogActiveTab === 'columns'"
+          (click)="setTab('columns')">
+          Manage Columns
+        </button>
+      </div>
+
+      <!-- Tab Contents -->
+      <div class="dialog-content">
+        
+        <!-- Tab 1: Form Fields -->
+        <div class="tab-content-pane" *ngIf="dialogActiveTab === 'rowData'">
+          <p class="section-desc">Change the values of individual properties below for this record.</p>
+          <div class="editor-fields-grid">
+            <div class="field-item" *ngFor="let col of columnsList">
+              <label>{{ col.label }}</label>
+              <input 
+                type="text" 
+                [(ngModel)]="tempRowValues[col.key]" 
+                [disabled]="col.key === 'ID'"
+                [class.read-only-input]="col.key === 'ID'"
+              />
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Edit Raw JSON -->
+        <div class="tab-content-pane" *ngIf="dialogActiveTab === 'rawJson'">
+          <p class="section-desc">Edit the raw JSON payload structure for this record directly.</p>
+          <div class="json-textarea-wrapper">
+            <textarea 
+              [(ngModel)]="rawJsonText" 
+              rows="12" 
+              placeholder="{}" 
+              class="json-code-box">
+            </textarea>
+          </div>
+        </div>
+
+        <!-- Tab 3: Manage Columns -->
+        <div class="tab-content-pane" *ngIf="dialogActiveTab === 'columns'">
+          <p class="section-desc">
+            Rename table headers or append new fields.
+            <span class="report-hint" *ngIf="selectedUser">
+              Renaming will update the Bold Report template for
+              <strong>{{ selectedUser.displayName }}</strong>.
+            </span>
+          </p>
+          
+          <div class="manage-columns-sub">
+            <h4>Rename Grid Columns</h4>
+            <div class="rename-inputs-scroll">
+              <div class="rename-row" *ngFor="let col of columnsList">
+                <span class="col-badge">{{ col.key }}</span>
+                <span class="arrow-indicator">→</span>
+                <input
+                  type="text"
+                  [(ngModel)]="col.label"
+                  class="rename-input"
+                  [disabled]="col.key === 'ID'"
+                  [class.read-only-input]="col.key === 'ID'"
+                />
+              </div>
+            </div>
+          </div>
+
+          <hr class="form-divider" />
+
+          <div class="add-new-column-group">
+            <h4>Add New Column</h4>
+            <div class="add-column-inputs">
+              <div class="field-item">
+                <label for="colKey">Column Key ID</label>
+                <input type="text" id="colKey" [(ngModel)]="newColumnKey" placeholder="e.g., Rating" />
+              </div>
+              <div class="field-item">
+                <label for="colLabel">Display Label</label>
+                <input type="text" id="colLabel" [(ngModel)]="newColumnLabel" placeholder="e.g., User Rating" />
+              </div>
+            </div>
+            <button type="button" class="btn-create-col" (click)="addCustomColumn()">
+              + Add Column
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Action Buttons Footer -->
+      <div class="dialog-footer">
+        <button class="btn-dialog-cancel" (click)="closeRowDialog()">Cancel</button>
+        <button class="btn-dialog-save" (click)="saveRowDialogChanges()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ BOLD REPORTS CONFIG PANEL (MODAL) -->
+  <div class="dialog-backdrop config-backdrop" *ngIf="configVisible">
+    <div class="dialog-box config-box">
+      <div class="dialog-header config-header">
+        <div class="config-title">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          <h3>Bold Reports Configuration</h3>
+        </div>
+        <button class="dialog-close-btn" (click)="closeConfig()">×</button>
+      </div>
+
+      <div class="dialog-content">
+        <p class="section-desc config-desc">
+          Configure your Bold Reports server connection details. These settings are used for all API calls and the report viewer.
+        </p>
+
+        <div class="editor-fields-grid config-fields">
+          <div class="field-item config-field-full">
+            <label for="cfgServerUrl">Server URL</label>
+            <input
+              id="cfgServerUrl"
+              type="text"
+              [(ngModel)]="boldConfig.serverUrl"
+              placeholder="http://localhost:8090/reporting"
+            />
+            <small class="field-hint">Base URL of your Bold Reports server (no trailing slash)</small>
+          </div>
+
+          <div class="field-item">
+            <label for="cfgSiteName">Site Name</label>
+            <input
+              id="cfgSiteName"
+              type="text"
+              [(ngModel)]="boldConfig.siteName"
+              placeholder="site1"
+            />
+          </div>
+
+          <div class="field-item config-field-full">
+            <label for="cfgToken">Bearer Token</label>
+            <textarea
+              id="cfgToken"
+              [(ngModel)]="boldConfig.bearerToken"
+              rows="4"
+              placeholder="bearer eyJ..."
+              class="json-code-box token-textarea"
+            ></textarea>
+            <small class="field-hint">Include the "bearer " prefix. Token is also used by the report viewer.</small>
+          </div>
+        </div>
+
+        <!-- Computed URL preview -->
+        <div class="url-preview">
+          <span class="url-preview-label">API Base:</span>
+          <code>{{ boldConfig.serverUrl }}/api/site/{{ boldConfig.siteName }}</code>
+        </div>
+
+        <!-- Saved confirmation -->
+        <div class="config-saved-badge" *ngIf="configSaved">
+          ✓ Configuration saved successfully
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="btn-dialog-cancel" (click)="closeConfig()">Cancel</button>
+        <button
+          class="btn-dialog-save"
+          (click)="saveConfig()"
+          [disabled]="configSaving">
+          {{ configSaving ? 'Saving…' : 'Save Configuration' }}
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div>

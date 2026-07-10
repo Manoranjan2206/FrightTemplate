@@ -1,0 +1,17 @@
+[
+  {
+    "id": "user1",
+    "displayName": "Alice",
+    "username": "alice"
+  },
+  {
+    "id": "user2",
+    "displayName": "Bob",
+    "username": "bob"
+  },
+  {
+    "id": "user3",
+    "displayName": "Charlie",
+    "username": "charlie"
+  }
+]

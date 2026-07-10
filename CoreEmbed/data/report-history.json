@@ -1,0 +1,232 @@
+[
+  {
+    "timestamp": "2026-07-09T10:24:09.5205381Z",
+    "userId": "user2",
+    "username": "bob",
+    "changedColumns": [
+      {
+        "key": "ID",
+        "oldLabel": "ID",
+        "newLabel": "ID"
+      },
+      {
+        "key": "Title",
+        "oldLabel": "Title",
+        "newLabel": "TitleName"
+      },
+      {
+        "key": "Author",
+        "oldLabel": "Author",
+        "newLabel": "Author"
+      },
+      {
+        "key": "Genre",
+        "oldLabel": "Genre",
+        "newLabel": "Genre"
+      },
+      {
+        "key": "Price",
+        "oldLabel": "Price",
+        "newLabel": "Price"
+      },
+      {
+        "key": "Status",
+        "oldLabel": "Status",
+        "newLabel": "Status"
+      },
+      {
+        "key": "PageCount",
+        "oldLabel": "PageCount",
+        "newLabel": "Page Count"
+      },
+      {
+        "key": "PublishDate",
+        "oldLabel": "PublishDate",
+        "newLabel": "Publish Date"
+      },
+      {
+        "key": "Excerpt",
+        "oldLabel": "Excerpt",
+        "newLabel": "Excerpt"
+      },
+      {
+        "key": "Description",
+        "oldLabel": "Description",
+        "newLabel": "Description"
+      }
+    ],
+    "reportPath": "",
+    "status": "error",
+    "errorMessage": "The input does not contain any JSON tokens. Expected the input to start with a valid JSON token, when isFinalBlock is true. LineNumber: 0 | BytePositionInLine: 0."
+  },
+  {
+    "timestamp": "2026-07-09T10:30:08.1682517Z",
+    "userId": "user1",
+    "username": "alice",
+    "changedColumns": [
+      {
+        "key": "ID",
+        "oldLabel": "ID",
+        "newLabel": "ID"
+      },
+      {
+        "key": "Title",
+        "oldLabel": "Title",
+        "newLabel": "Titlename"
+      },
+      {
+        "key": "Author",
+        "oldLabel": "Author",
+        "newLabel": "Author"
+      },
+      {
+        "key": "Genre",
+        "oldLabel": "Genre",
+        "newLabel": "Genre"
+      },
+      {
+        "key": "Price",
+        "oldLabel": "Price",
+        "newLabel": "Price"
+      },
+      {
+        "key": "Status",
+        "oldLabel": "Status",
+        "newLabel": "Status"
+      },
+      {
+        "key": "PageCount",
+        "oldLabel": "PageCount",
+        "newLabel": "Page Count"
+      },
+      {
+        "key": "PublishDate",
+        "oldLabel": "PublishDate",
+        "newLabel": "Publish Date"
+      },
+      {
+        "key": "Excerpt",
+        "oldLabel": "Excerpt",
+        "newLabel": "Excerpt"
+      },
+      {
+        "key": "Description",
+        "oldLabel": "Description",
+        "newLabel": "Description"
+      }
+    ],
+    "reportPath": "",
+    "status": "error",
+    "errorMessage": "Response status code does not indicate success: 400 (Bad Request)."
+  },
+  {
+    "timestamp": "2026-07-09T10:42:12.8583995Z",
+    "userId": "user1",
+    "username": "alice",
+    "changedColumns": [
+      {
+        "key": "ID",
+        "oldLabel": "ID",
+        "newLabel": "ID"
+      },
+      {
+        "key": "Title",
+        "oldLabel": "Title",
+        "newLabel": "TitleNme"
+      },
+      {
+        "key": "Author",
+        "oldLabel": "Author",
+        "newLabel": "Author"
+      },
+      {
+        "key": "Genre",
+        "oldLabel": "Genre",
+        "newLabel": "Genre"
+      },
+      {
+        "key": "Price",
+        "oldLabel": "Price",
+        "newLabel": "Price"
+      },
+      {
+        "key": "Status",
+        "oldLabel": "Status",
+        "newLabel": "Status"
+      },
+      {
+        "key": "PageCount",
+        "oldLabel": "PageCount",
+        "newLabel": "Page Count"
+      },
+      {
+        "key": "PublishDate",
+        "oldLabel": "PublishDate",
+        "newLabel": "Publish Date"
+      },
+      {
+        "key": "Excerpt",
+        "oldLabel": "Excerpt",
+        "newLabel": "Excerpt"
+      },
+      {
+        "key": "Description",
+        "oldLabel": "Description",
+        "newLabel": "Description"
+      }
+    ],
+    "reportPath": "",
+    "status": "error",
+    "errorMessage": "Response status code does not indicate success: 415 (Unsupported Media Type)."
+  },
+  {
+    "timestamp": "2026-07-09T10:50:59.4488597Z",
+    "userId": "user1",
+    "username": "alice",
+    "changedColumns": [
+      {
+        "key": "Title",
+        "oldLabel": "Title",
+        "newLabel": "TitleBook Title"
+      },
+      {
+        "key": "PageCount",
+        "oldLabel": "PageCount",
+        "newLabel": "Page Count"
+      },
+      {
+        "key": "PublishDate",
+        "oldLabel": "PublishDate",
+        "newLabel": "Publish Date"
+      }
+    ],
+    "reportPath": "/alice/FrightTemplate",
+    "status": "success",
+    "errorMessage": null
+  },
+  {
+    "timestamp": "2026-07-09T10:52:06.2665581Z",
+    "userId": "user1",
+    "username": "alice",
+    "changedColumns": [
+      {
+        "key": "Title",
+        "oldLabel": "Title",
+        "newLabel": "Titlename"
+      },
+      {
+        "key": "PageCount",
+        "oldLabel": "PageCount",
+        "newLabel": "Page Count"
+      },
+      {
+        "key": "PublishDate",
+        "oldLabel": "PublishDate",
+        "newLabel": "Publish Date"
+      }
+    ],
+    "reportPath": "/alice/FrightTemplate",
+    "status": "success",
+    "errorMessage": null
+  }
+]
